@@ -2253,10 +2253,10 @@ footer .wrap span{margin-right:auto}
     this.i=i;this.el.setAttribute('data-s',i);[].forEach.call(this.el.querySelectorAll('[data-pv]'),function(h){var m=h.getAttribute('data-map');h.setAttribute('data-s',m?m.split(',')[i]:i)});
     if(this.steps){var on=this.steps[i];this.el.setAttribute('data-on',on);[].forEach.call(this.el.querySelectorAll('[data-i]'),function(li,k){li.classList.toggle('on',k===on)})}
   };
-  Loop.prototype.motion=function(m){this.hosts.forEach(function(h){m?h.setAttribute('data-motion',m):h.removeAttribute('data-motion')})};
+  Loop.prototype.motion=function(m){this.m=m;this.hosts.forEach(function(h){m?h.setAttribute('data-motion',m):h.removeAttribute('data-motion')})};
   Loop.prototype.tick=function(){var s=this;s.t=setTimeout(function(){s.set((s.i+1)%s.d.length);s.tick()},s.d[s.i])};
   Loop.prototype.play=function(){if(reduce||frozen||userPaused||this.t||document.hidden||!this.vis)return;this.el.classList.remove('paused');this.motion(null);this.tick()};
-  Loop.prototype.stop=function(){clearTimeout(this.t);this.t=null;this.el.classList.add('paused');this.motion(reduce||frozen?'still':'paused')};
+  Loop.prototype.stop=function(){clearTimeout(this.t);this.t=null;this.el.classList.add('paused');this.motion(reduce||frozen||this.m==='still'?'still':'paused')};
   Loop.prototype.settle=function(){this.stop();this.set(this.d.length-1);this.motion('still')};
   var all=loops.map(function(el){return new Loop(el)});
 
@@ -2287,7 +2287,7 @@ footer .wrap span{margin-right:auto}
     loops.forEach(function(el){io.observe(el)});
   }
   document.addEventListener('visibilitychange',function(){all.forEach(function(l){document.hidden?l.stop():l.play()})});
-  function onReduce(){reduce=mq.matches;label();all.forEach(function(l){if(reduce)l.settle();else{l.motion('paused');l.play()}})}
+  function onReduce(){reduce=mq.matches;label();all.forEach(function(l){if(reduce)l.settle();else l.play()})}
   mq.addEventListener?mq.addEventListener('change',onReduce):mq.addListener(onReduce);
 })();
 </script>
