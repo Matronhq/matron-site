@@ -12,7 +12,9 @@ support/index.html    support page    → https://matron.chat/support/
 404.html              Pages serves this for unknown paths
 _headers              Cloudflare Pages security/cache headers
 style.css             shared styles
-assets/               icons (from the app's asset catalogs) + screenshots (assets/screens/)
+assets/               icons (from the app's asset catalogs), the dev-boxer terminal
+                      shot and its source (assets/screens/), the Inter font licence
+                      (assets/fonts/)
 docs/                 superpowers specs and plans (internal, not linked from the site)
 ```
 
